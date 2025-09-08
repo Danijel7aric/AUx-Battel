@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>AUX BATTTTTTLE – danijelkl</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      color: #eee;
+      font-family: 'Montserrat', 'Poppins', sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      min-height: 100vh;
+      background-color: #121212;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url('4524cbd0-acbc-446b-92bf-abf4b8898825.png');
+      background-size: cover;
+      background-position: center;
+      filter: blur(10px);
+      transform: scale(1.08);
+      z-index: 0;
+    }
+
+    .header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-title {
+      flex: 1;
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .header-name {
+      flex: 1;
+      text-align: right;
+      font-size: 18px;
+      font-weight: 400;
+      color: #fff;
+    }
+
+    .main { display: flex; flex-direction: row; gap: 40px; align-items: flex-start; justify-content: center; flex-wrap: wrap; z-index:1; }
+    .input-box { display: flex; flex-direction: column; align-items: center; }
+    textarea {
+      background-color: #1e1e1e;
+      color: #eee;
+      border: 1px solid #fff;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 4px;
+      width: 300px;
+      height: 200px;
+      margin-bottom: 10px;
+      resize: vertical;
+    }
+    button {
+      background-color: #fff;
+      color: #121212;
+      border: none;
+      padding: 10px 20px;
+      font-weight: 600;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin: 5px 0;
+    }
+    button:hover { background-color: #ccc; }
+
+    table {
+      background-color: #1e1e1e;
+      border-collapse: collapse;
+      color: #eee;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    }
+    th { background-color: #272727; padding: 10px; font-weight: 600; font-size: 20px; color: #fff; }
+    td { border: 1px solid #fff; padding: 10px; text-align: center; width: 120px; height: 40px; }
+
+    .wheel-container { position: relative; width: 500px; height: 500px; margin-bottom: 20px; }
+    #spinButton {
+      background-color: #fff;
+      color: #121212;
+      border-radius: 50%;
+      width: 120px;
+      height: 120px;
+      font-size: 18px;
+      font-weight: 600;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+      pointer-events: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      user-select: none;
+    }
+    canvas {
+      border: 2px solid #fff;
+      background: #1e1e1e;
+      cursor: pointer;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+    #result {
+      font-size: 18px;
+      margin-top: 10px;
+      min-height: 24px;
+      text-align: center;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 0 0 5px #aaa;
+    }
+    .table-box {
+      margin-top: 40px;
+      display: flex;
+      gap: 50px;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 800px;
+      z-index:1;
+    }
+    .table-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-title">AUX BATTTTTTLE</div>
+    <div class="header-name">danijelkl</div>
+  </div>
+
+  <div class="main">
+    <div class="input-box">
+      <p>Trage deine Begriffe ein (einer pro Zeile):</p>
+      <textarea id="inputWords" placeholder="z.B. Pizza&#10;Eis&#10;Fußball&#10;Lesen"></textarea>
+      <button onclick="setupWheel()">Glücksrad erstellen</button>
+    </div>
+
+    <div class="wheel-container">
+      <canvas id="wheel" width="500" height="500" title="Klicke aufs Rad, um zu drehen"></canvas>
+      <button id="spinButton">DREHEN</button>
+      <div id="result"></div>
+    </div>
+  </div>
+
+  <div class="table-box">
+    <div class="table-container">
+      <button onclick="addToTable('teamA')">➡️ Zu Team A</button>
+      <table>
+        <tr><th colspan="5">Team A</th></tr>
+        <tr id="teamA"><td></td><td></td><td></td><td></td><td></td></tr>
+      </table>
+    </div>
+    <div class="table-container">
+      <button onclick="addToTable('teamB')">➡️ Zu Team B</button>
+      <table>
+        <tr><th colspan="5">Team B</th></tr>
+        <tr id="teamB"><td></td><td></td><td></td><td></td><td></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("wheel");
+    const ctx = canvas.getContext("2d");
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+    const radius = 220;
+
+    let segments = [];
+    let colors = [];
+    let angle = 0;
+    let spinning = false;
+    let currentResult = "";
+
+    function randomColor() {
+      const hue = Math.floor(Math.random() * 360);
+      return `hsl(${hue}, 90%, 50%)`;
+    }
+
+    function setupWheel() {
+      const inputText = document.getElementById("inputWords").value;
+      const lines = inputText.split("\n").map(line => line.trim()).filter(line => line);
+      if(lines.length < 2){ alert("Bitte mindestens zwei Begriffe eingeben!"); return; }
+      segments = lines;
+      colors = segments.map(() => randomColor());
+      angle = 0;
+      currentResult = "";
+      document.getElementById("result").textContent = "";
+      drawWheel();
+    }
+
+    function getContrastColor(hexColor){
+      return "#fff"; // HSL immer weißer Text
+    }
+
+    function drawWheel(){
+      const segmentAngle = 2*Math.PI/segments.length;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      for(let i=0;i<segments.length;i++){
+        ctx.beginPath();
+        ctx.moveTo(centerX,centerY);
+        ctx.arc(centerX,centerY,radius,i*segmentAngle+angle,(i+1)*segmentAngle+angle);
+        ctx.closePath();
+        ctx.fillStyle = colors[i];
+        ctx.fill();
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(centerX,centerY);
+        ctx.rotate(i*segmentAngle + segmentAngle/2 + angle);
+        ctx.textAlign = "right";
+        ctx.fillStyle = getContrastColor(colors[i]);
+        ctx.font = "bold 16px Montserrat, sans-serif";
+        ctx.fillText(segments[i], radius-10,5);
+        ctx.restore();
+      }
+
+      // Pfeil oben
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY - radius - 10);
+      ctx.lineTo(centerX - 15, centerY - radius - 35);
+      ctx.lineTo(centerX + 15, centerY - radius - 35);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function spinWheel(){
+      if(spinning || segments.length<2) return;
+      spinning=true;
+      const spins = Math.floor(Math.random()*5 + 5);
+      const finalAngle = Math.random()*2*Math.PI;
+      const totalAngle = spins*2*Math.PI + finalAngle;
+      const startAngle = angle;
+      const startTime = performance.now();
+      const duration = 4000;
+
+      function animate(time){
+        const elapsed = time-startTime;
+        const progress = Math.min(elapsed/duration,1);
+        const easeOut = 1 - Math.pow(1-progress,3);
+        angle = startAngle + totalAngle*easeOut;
+        drawWheel();
+        if(progress<1) requestAnimationFrame(animate);
+        else { showResult(); spinning=false; }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    function showResult(){
+      const segmentAngle = 2*Math.PI/segments.length;
+      let normalizedAngle = angle + Math.PI/2;
+      normalizedAngle = (2*Math.PI - (normalizedAngle % (2*Math.PI))) % (2*Math.PI);
+      const index = Math.floor(normalizedAngle/segmentAngle) % segments.length;
+      currentResult = segments[index];
+      document.getElementById("result").textContent = "Ergebnis: " + currentResult;
+    }
+
+    function addToTable(tableId){
+      if(!currentResult) return;
+      const cells = document.querySelectorAll(`#${tableId} td`);
+      for(let cell of cells){
+        if(!cell.textContent){ cell.textContent = currentResult; break; }
+      }
+    }
+
+    canvas.addEventListener("click", spinWheel);
+  </script>
+</body>
+</html>
